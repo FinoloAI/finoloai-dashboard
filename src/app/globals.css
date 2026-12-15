@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --border: #e3e6eb;
+  --text: #0f1720;
+  --muted: #5d6877;
+  --accent: #0e7c66;
+  --accent-strong: #0a5f4e;
+  --accent-soft: #e3f3ef;
+  --positive: #0e7c66;
+  --negative: #c2410c;
+  --warn: #a16207;
+  --warn-soft: #fdf4dc;
+  --negative-soft: #fdebe2;
+  --ring: rgba(14, 124, 102, 0.35);
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-bench: #6b7480;
+  --div-neg: #257de0;
+  --div-pos: #ec4647;
+  --div-mid: #efefef;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0f14;
+    --surface: #121820;
+    --surface-2: #19212b;
+    --border: #232d39;
+    --text: #e8edf3;
+    --muted: #93a0b0;
+    --accent: #34c4a0;
+    --accent-strong: #5fd8b8;
+    --accent-soft: #123129;
+    --positive: #34c4a0;
+    --negative: #f2895a;
+    --warn: #e5b74a;
+    --warn-soft: #2f2712;
+    --negative-soft: #35190f;
+    --ring: rgba(52, 196, 160, 0.4);
+    --chart-1: #338ced;
+    --chart-2: #e76624;
+    --chart-3: #00a888;
+    --chart-4: #d28e05;
+    --chart-bench: #9aa5b3;
+    --div-neg: #338ced;
+    --div-pos: #eb6263;
+    --div-mid: #383838;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-negative-soft: var(--negative-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility card {
+  @apply rounded-xl border border-border bg-surface;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--ring)];
+}
+@utility btn-primary {
+  @apply btn bg-accent text-white hover:bg-accent-strong dark:text-[#06231c];
+}
+@utility btn-secondary {
+  @apply btn border border-border bg-surface text-text hover:bg-surface-2;
+}
+@utility btn-danger {
+  @apply btn border border-border bg-surface text-negative hover:bg-negative-soft;
+}
+@utility input {
+  @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted focus:border-accent focus:outline-none focus:ring-4 focus:ring-[var(--ring)];
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-text;
+}
